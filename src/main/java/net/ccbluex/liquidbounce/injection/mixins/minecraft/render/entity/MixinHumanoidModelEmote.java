@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinHumanoidModelEmote {
 
     @Shadow @Final public ModelPart head;
+    @Shadow @Final public ModelPart body;
     @Shadow @Final public ModelPart rightArm;
     @Shadow @Final public ModelPart leftArm;
     @Shadow @Final public ModelPart rightLeg;
@@ -26,7 +27,7 @@ public abstract class MixinHumanoidModelEmote {
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"), require = 0)
     private void kittyEmote(HumanoidRenderState state, CallbackInfo ci) {
         if (((EntityRenderStateAddition) state).liquid_bounce$getEntity() == Minecraft.getInstance().player) {
-            ModuleKittyEmotes.INSTANCE.pose(head, rightArm, leftArm, rightLeg, leftLeg);
+            ModuleKittyEmotes.INSTANCE.pose(head, body, rightArm, leftArm, rightLeg, leftLeg);
         }
     }
 }

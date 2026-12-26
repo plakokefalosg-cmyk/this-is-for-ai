@@ -116,6 +116,10 @@ public abstract class MixinItemInHandRenderer {
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
     private void hideSwordForKnife(AbstractClientPlayer player, float tickProgress, float pitch, InteractionHand hand, float swingProgress, ItemStack item, float equipProgress, PoseStack matrices, SubmitNodeCollector orderedRenderCommandQueue, int light, CallbackInfo ci) {
         if (hand == InteractionHand.MAIN_HAND && player == Minecraft.getInstance().player &&
+            net.ccbluex.liquidbounce.features.module.modules.render.ModuleFortnitePickaxe.INSTANCE.hidesPickaxe()) {
+            ci.cancel();
+        }
+        if (hand == InteractionHand.MAIN_HAND && player == Minecraft.getInstance().player &&
             (net.ccbluex.liquidbounce.features.module.modules.render.ModuleKittyKnives.INSTANCE.getRunning() ||
                 net.ccbluex.liquidbounce.features.module.modules.render.ModuleKittyCustom.INSTANCE.hidesSword()) &&
             ItemCategorizationsKt.isSword(item)) {

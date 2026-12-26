@@ -117,7 +117,7 @@ object ModuleKittyCosmetics : ClientModule("KittyCosmetics", ModuleCategories.RE
     @Suppress("unused")
     private val renderHandler = handler<WorldRenderEvent> { event ->
         val player = mc.player ?: return@handler
-        val pos = player.interpolateCurrentPosition(event.partialTicks)
+        val pos = player.interpolateCurrentPosition(event.partialTicks).add(0.0, ModuleKittyEmotes.lift(), 0.0)
         val yaw = Mth.rotLerp(event.partialTicks, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD
         val back = Vec3(sin(yaw).toDouble(), 0.0, -cos(yaw).toDouble())
         val right = Vec3(-cos(yaw).toDouble(), 0.0, -sin(yaw).toDouble())

@@ -171,7 +171,7 @@ object ModuleKittyCustom : ClientModule("KittyCustom", ModuleCategories.LARP) {
                 val right = Vec3(-cos(yaw).toDouble(), 0.0, -sin(yaw).toDouble())
                 val front = Vec3(-sin(yaw).toDouble(), 0.0, cos(yaw).toDouble())
                 val base = player.interpolateCurrentPosition(event.partialTicks)
-                    .add(0.0, player.bbHeight.toDouble() + hatHeight, 0.0)
+                    .add(0.0, player.bbHeight.toDouble() + hatHeight + ModuleKittyEmotes.lift(), 0.0)
                 fun place(p: Vec3) = base.add(right.scale(p.x * hatSize)).add(0.0, p.y * hatSize, 0.0)
                     .add(front.scale(p.z * hatSize))
                 drawCustomMesh(ClientRenderPipelines.Cosmetics) { pose ->

@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module
 
+import net.ccbluex.liquidbounce.features.module.modules.render.ModuleFortnitePickaxe
+import net.ccbluex.liquidbounce.features.module.modules.render.ModuleHoloCosmetics
 import net.ccbluex.liquidbounce.features.module.modules.player.ModuleDurabilityWarning
 import net.ccbluex.liquidbounce.features.module.modules.render.ModuleSusChunkFinder
 import net.ccbluex.liquidbounce.features.module.modules.render.ModuleKittyCustom
@@ -610,6 +612,8 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleKittyCosmetics,
             ModuleKittyKnives,
             ModuleKittyCustom,
+            ModuleFortnitePickaxe,
+            ModuleHoloCosmetics,
             ModuleKittyEmotes,
             ModuleKittySky,
             ModuleAntiExploit,

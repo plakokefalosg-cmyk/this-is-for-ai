@@ -1,0 +1,4 @@
+car.kmesh: "Mersedes- Benz Maybach GLS 600" by Black Snow (https://sketchfab.com/BlackSnow02), CC-BY-4.0
+https://sketchfab.com/3d-models/mersedes-benz-maybach-gls-600-34c4687ba8204efaa7551afea9f5689f
+Simplified and converted for Kitty Client.
+Knife and pickaxe meshes were converted from files supplied by the project owner; check their licences before sharing.
